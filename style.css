@@ -1,0 +1,325 @@
+        /* ========== STEP 1: RESET & BASIC SETUP ========== */
+        /* Remove default margins and padding from all elements */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Include padding and border in element's total width/height */
+        }
+
+        /* Set default font and text properties for the entire page */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6; /* Space between lines of text */
+            color: #333; /* Default text color */
+        }
+
+        /* ========== STEP 2: HEADER & NAVIGATION ========== */
+        /* Create fixed header at top of page */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Purple gradient */
+            color: white;
+            padding: 1rem 0; /* Top and bottom padding */
+            position: fixed; /* Stay at top when scrolling */
+            width: 100%;
+            top: 0;
+            z-index: 1000; /* Appear above other content */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Subtle shadow */
+        }
+
+        /* Navigation container using Flexbox */
+        nav {
+            display: flex;
+            justify-content: space-between; /* Space between logo and links */
+            align-items: center; /* Vertically center items */
+            max-width: 1200px; /* Maximum width */
+            margin: 0 auto; /* Center the nav */
+            padding: 0 2rem; /* Left and right padding */
+        }
+
+        /* Logo styling */
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        /* Navigation links using Flexbox */
+        .nav-links {
+            display: flex;
+            gap: 2rem; /* Space between links */
+            list-style: none; /* Remove bullet points */
+        }
+
+        /* Style navigation link text */
+        .nav-links a {
+            color: white;
+            text-decoration: none; /* Remove underline */
+            transition: opacity 0.3s; /* Smooth fade effect */
+        }
+
+        /* Hover effect for links */
+        .nav-links a:hover {
+            opacity: 0.8; /* Slightly transparent on hover */
+        }
+
+        /* ========== STEP 3: HERO SECTION ========== */
+        /* Main banner section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 2rem 100px; /* Top, sides, bottom */
+            text-align: center;
+            margin-top: 60px; /* Space for fixed header */
+        }
+
+        /* Main headline */
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease; /* Entrance animation */
+        }
+
+        /* Subtitle text */
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px; /* Limit width for readability */
+            margin-left: auto; /* Center align */
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s backwards; /* Delayed animation */
+        }
+
+        /* Call-to-action button */
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 1rem 2.5rem; /* Vertical and horizontal padding */
+            border: none;
+            border-radius: 50px; /* Rounded corners */
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer; /* Show pointer on hover */
+            transition: transform 0.3s, box-shadow 0.3s; /* Smooth hover effect */
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        /* Button hover effect */
+        .cta-button:hover {
+            transform: translateY(-3px); /* Move up slightly */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* Add shadow */
+        }
+
+        /* ========== STEP 4: FEATURES SECTION (CSS GRID) ========== */
+        /* Features container */
+        .features {
+            padding: 80px 2rem;
+            background: #f8f9fa; /* Light gray background */
+        }
+
+        /* Section title styling */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        /* Grid layout for feature cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive columns */
+            gap: 2rem; /* Space between cards */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Individual feature card */
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px; /* Rounded corners */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Shadow for depth */
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* Card hover effect */
+        .feature-card:hover {
+            transform: translateY(-10px); /* Lift up on hover */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15); /* Deeper shadow */
+        }
+
+        /* Icon circle */
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%; /* Make it circular */
+            display: flex;
+            align-items: center; /* Center icon vertically */
+            justify-content: center; /* Center icon horizontally */
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Feature card title */
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Feature card description */
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ========== STEP 5: STATS SECTION ========== */
+        /* Statistics section */
+        .stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 2rem;
+        }
+
+        /* Stats grid layout */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        /* Large number styling */
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stat description */
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9; /* Slightly transparent */
+        }
+
+        /* ========== STEP 6: ABOUT SECTION (TWO COLUMNS) ========== */
+        /* About section container */
+        .about {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Two-column grid layout */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 4rem; /* Space between columns */
+            align-items: center; /* Vertically center content */
+        }
+
+        /* About section heading */
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        /* About section paragraphs */
+        .about-text p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Image placeholder */
+        .about-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 400px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        /* ========== STEP 7: FOOTER (MULTIPLE COLUMNS) ========== */
+        /* Footer container */
+        footer {
+            background: #2c3e50; /* Dark background */
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        /* Footer grid layout */
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive columns */
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Footer section headings */
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Footer text and links */
+        .footer-section p,
+        .footer-section a {
+            color: #bdc3c7; /* Light gray */
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer link hover effect */
+        .footer-section a:hover {
+            color: white;
+        }
+
+        /* Footer bottom bar */
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e; /* Separator line */
+            color: #bdc3c7;
+        }
+
+        /* ========== STEP 8: ANIMATIONS ========== */
+        /* Fade in and move up animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0; /* Start invisible */
+                transform: translateY(30px); /* Start lower */
+            }
+            to {
+                opacity: 1; /* End visible */
+                transform: translateY(0); /* End at normal position */
+            }
+        }
+
+        /* ========== STEP 9: RESPONSIVE DESIGN ========== */
+        /* Mobile adjustments (screens smaller than 768px) */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem; /* Smaller heading on mobile */
+            }
+
+            .nav-links {
+                gap: 1rem; /* Less space between links */
+            }
+
+            .about-content {
+                grid-template-columns: 1fr; /* Stack columns on mobile */
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr; /* Two columns on mobile */
+            }
+        }
